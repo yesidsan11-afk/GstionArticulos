@@ -8,7 +8,7 @@ $conn = new mysqli(
     "mysql-yesidsan.alwaysdata.net",
     "yesidsan",
     "Cc14635767",
-    "yesidsan_inventario"
+    "yesidsan_inventario1"
 );
 
 if ($conn->connect_error) {
