@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+
+    if (id == "") {
+
+        fetch(url, {
+            method: "POST",
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+        .then(() => {
+            limpiar();
+            listarArticulos();
+        });
+
+    } else {
+
+        fetch(url + "?id=" + id, {
+            method: "PUT",
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+        .then(() => {
+            limpiar();
+            listarArticulos();
+        });
+    }
+}
+
+function editar(a) {
+    document.getElementById("id").value = a.id;
+    document.getElementById("nombre").value = a.nombre;
+    document.getElementById("marca").value = a.marca;
+    document.getElementById("cantidad").value = a.cantidad;
+    document.getElementById("bodega").value = a.bodega;
+}
+
+function eliminar(id) {
+    fetch(url + "?id=" + id, {
+        method: "DELETE"
+    })
+    .then(res => res.json())
+    .then(() => listarArticulos());
+}
+
+function limpiar() {
+    document.getElementById("id").value = "";
+    document.getElementById("nombre").value = "";
+    document.getElementById("marca").value = "";
+    document.getElementById("cantidad").value = "";
+    document.getElementById("bodega").value = "";
+}
+
+listarArticulos();
+</script>
+
+</body>
+</html>
